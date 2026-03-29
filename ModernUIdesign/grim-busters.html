@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grim Busters – Society Maintenance Contractors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+
+    :root {
+      --ink:       #111210;
+      --cream:     #f4f1ea;
+      --yellow:    #f5c518;
+      --orange:    #e8622a;
+      --slate:     #2c3340;
+      --mid:       #667080;
+      --light:     #e8e5dd;
+      --white:     #fdfcf8;
+      --radius:    6px;
+      --max:       1200px;
+      --serif:     'DM Serif Display', Georgia, serif;
+      --sans:      'DM Sans', sans-serif;
+      --display:   'Bebas Neue', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+    .section-tag {
+      font-family: var(--display);
+      font-size: .85rem;
+      letter-spacing: .18em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      padding: .85rem 2rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 0 4px 20px rgba(245,197,24,.35);
+    }
+    .btn-primary:hover { background: #ffd023; box-shadow: 0 6px 24px rgba(245,197,24,.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--ink);
+      border-bottom: 3px solid var(--yellow);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .logo-text {
+      font-family: var(--display);
+      font-size: 1.65rem;
+      color: var(--white);
+      letter-spacing: .06em;
+    }
+    .logo-text span { color: var(--yellow); }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: .88rem; font-weight: 500;
+      color: rgba(255,255,255,.75);
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta { font-size: .88rem !important; padding: .55rem 1.2rem !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: .25rem;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all .3s;
+    }
+
+    .hero {
+      min-height: 92vh;
+      background: var(--slate);
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(232,98,42,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(245,197,24,.1) 0%, transparent 60%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,.018) 30px,
+        rgba(255,255,255,.018) 31px
+      );
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      padding: 5rem 0;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(245,197,24,.15);
+      border: 1px solid rgba(245,197,24,.3);
+      border-radius: 100px;
+      padding: .35rem 1rem;
+      font-size: .78rem; font-weight: 500;
+      color: var(--yellow);
+      letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: .02em;
+      margin-bottom: 1.25rem;
+    }
+    h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--yellow);
+      display: block;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.68);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .hero-stats {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+      margin-top: 3.5rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .stat-val {
+      font-family: var(--display);
+      font-size: 2.4rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: .78rem; font-weight: 500;
+      color: rgba(255,255,255,.5);
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-top: .2rem;
+    }
+
+    .hero-visual {
+      position: relative; display: flex;
+      justify-content: center; align-items: center;
+    }
+    .hero-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      width: 100%; max-width: 420px;
+    }
+    .hero-card-head {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hc-icon {
+      width: 52px; height: 52px; background: var(--yellow);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+    .hc-title { font-family: var(--display); font-size: 1.3rem; color: var(--white); letter-spacing: .04em; }
+    .hc-sub { font-size: .8rem; color: rgba(255,255,255,.5); }
+    .hc-list { list-style: none; display: flex; flex-direction: column; gap: .8rem; }
+    .hc-list li {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .88rem; color: rgba(255,255,255,.75);
+    }
+    .hc-list li::before {
+      content: '✓';
+      width: 20px; height: 20px; background: rgba(245,197,24,.2);
+      border: 1px solid rgba(245,197,24,.4);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: .65rem; color: var(--yellow); flex-shrink: 0;
+    }
+    .hc-badge {
+      margin-top: 1.5rem; padding: .75rem 1rem;
+      background: rgba(232,98,42,.2); border: 1px solid rgba(232,98,42,.3);
+      border-radius: var(--radius);
+      font-size: .82rem; color: #f59272;
+      display: flex; align-items: center; gap: .5rem;
+    }
+
+    .float-pill {
+      position: absolute; top: -1.5rem; right: -1rem;
+      background: var(--orange); color: var(--white);
+      font-family: var(--display); font-size: 1rem; letter-spacing: .06em;
+      padding: .5rem 1.2rem; border-radius: 100px;
+      box-shadow: 0 4px 20px rgba(232,98,42,.4);
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    .about {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-art {
+      position: relative;
+    }
+    .about-blocks {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .ab {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      border-left: 4px solid var(--yellow);
+      transition: transform .2s;
+    }
+    .ab:hover { transform: translateY(-3px); }
+    .ab-num {
+      font-family: var(--display);
+      font-size: 2rem; color: var(--yellow); line-height: 1;
+    }
+    .ab-desc { font-size: .82rem; color: var(--mid); margin-top: .25rem; }
+    .ab.accent { border-left-color: var(--orange); background: var(--slate); }
+    .ab.accent .ab-num { color: var(--orange); }
+    .ab.accent .ab-desc { color: rgba(255,255,255,.55); }
+    .about-text h2 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1; letter-spacing: .02em;
+      margin-bottom: 1.25rem;
+    }
+    .about-text h2 span { color: var(--orange); }
+    .about-text p { color: var(--mid); margin-bottom: 1rem; }
+    .about-text p:last-of-type { margin-bottom: 1.75rem; }
+    .trust-row {
+      display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .85rem; font-weight: 500; color: var(--ink);
+    }
+    .trust-icon { font-size: 1.1rem; }
+
+    .services {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: .02em; line-height: 1.1;
+    }
+    .section-header p {
+      color: var(--mid); max-width: 520px;
+      margin: .75rem auto 0;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    .srv-card {
+      background: var(--white);
+      border: 1px solid var(--light);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      cursor: default;
+    }
+    .srv-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: var(--yellow);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .srv-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,.1); border-color: var(--yellow); }
+    .srv-card:hover::before { transform: scaleX(1); }
+    .srv-icon {
+      width: 54px; height: 54px;
+      background: var(--cream);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; margin-bottom: 1.25rem;
+      transition: background .25s;
+    }
+    .srv-card:hover .srv-icon { background: #fdf4c2; }
+    .srv-card h3 {
+      font-family: var(--display);
+      font-size: 1.25rem; letter-spacing: .04em;
+      margin-bottom: .6rem;
+    }
+    .srv-card p { font-size: .88rem; color: var(--mid); line-height: 1.6; }
+    .srv-card .tag {
+      display: inline-block; margin-top: 1rem;
+      background: var(--cream); color: var(--orange);
+      font-size: .72rem; font-weight: 600; letter-spacing: .08em;
+      padding: .25rem .75rem; border-radius: 100px; text-transform: uppercase;
+    }
+
+    .testimonials {
+      padding: 6rem 0;
+      background: var(--slate);
+      position: relative; overflow: hidden;
+    }
+    .testimonials::before {
+      content: '"';
+      position: absolute; top: -2rem; left: -1rem;
+      font-family: var(--serif); font-size: 22rem;
+      color: rgba(255,255,255,.03); line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    .testimonials .section-tag { color: #f59272; }
+    .testimonials h2 { color: var(--white); }
+    .testimonials .section-header p { color: rgba(255,255,255,.5); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    .testi-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px; padding: 2rem;
+      transition: transform .25s;
+    }
+    .testi-card:hover { transform: translateY(-4px); }
+    .stars { color: var(--yellow); font-size: 1rem; margin-bottom: 1rem; letter-spacing: .1em; }
+    .testi-quote {
+      font-size: .92rem; color: rgba(255,255,255,.75);
+      line-height: 1.7; margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--yellow); color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem; flex-shrink: 0;
+    }
+    .author-name { font-weight: 600; color: var(--white); font-size: .9rem; }
+    .author-role { font-size: .78rem; color: rgba(255,255,255,.45); }
+
+    .contact {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 5rem; align-items: start;
+    }
+    .contact-left h2 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      letter-spacing: .02em; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .contact-left h2 span { color: var(--orange); }
+    .contact-left p { color: var(--mid); margin-bottom: 2rem; }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: .9rem;
+      margin-bottom: 1.25rem;
+    }
+    .cd-icon {
+      width: 40px; height: 40px; background: var(--white);
+      border: 1px solid var(--light); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .cd-label { font-size: .75rem; font-weight: 600; color: var(--mid); text-transform: uppercase; letter-spacing: .06em; }
+    .cd-val { font-size: .92rem; font-weight: 500; color: var(--ink); margin-top: .1rem; }
+
+    .contact-form {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 32px rgba(0,0,0,.08);
+    }
+    .form-title {
+      font-family: var(--display);
+      font-size: 1.4rem; letter-spacing: .04em;
+      margin-bottom: 1.75rem; color: var(--ink);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 1.1rem; }
+    .form-group label {
+      font-size: .78rem; font-weight: 600;
+      color: var(--mid); text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--sans);
+      font-size: .9rem; color: var(--ink);
+      background: var(--cream);
+      border: 1.5px solid var(--light);
+      border-radius: var(--radius);
+      padding: .7rem 1rem;
+      outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--yellow); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      padding: .95rem; font-size: 1rem;
+      background: var(--ink); color: var(--white);
+      border: none; border-radius: var(--radius);
+      font-family: var(--sans); font-weight: 600; letter-spacing: .04em;
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .form-submit:hover { background: var(--slate); transform: translateY(-1px); }
+    .form-note {
+      text-align: center; font-size: .75rem; color: var(--mid);
+      margin-top: .75rem;
+    }
+
+    footer {
+      background: var(--ink);
+      padding: 3rem 0 2rem;
+      border-top: 3px solid var(--yellow);
+    }
+    .footer-inner {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 2rem;
+    }
+    .footer-brand .logo-text { font-size: 1.8rem; }
+    .footer-brand p { font-size: .85rem; color: rgba(255,255,255,.45); margin-top: .75rem; max-width: 280px; }
+    .footer-col h4 {
+      font-family: var(--display); font-size: 1rem; letter-spacing: .08em;
+      color: var(--white); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .footer-col ul a { font-size: .85rem; color: rgba(255,255,255,.45); transition: color .2s; }
+    .footer-col ul a:hover { color: var(--yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: .8rem; color: rgba(255,255,255,.35); }
+
+
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0; z-index: 99;
+      background: var(--ink);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--display); font-size: 2rem;
+      color: var(--white); letter-spacing: .06em;
+    }
+    .mobile-menu a:hover { color: var(--yellow); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: var(--white);
+      font-size: 1.8rem; cursor: pointer;
+    }
+
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s, transform .6s;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-visual { display: none; }
+      .hero-inner { padding: 3.5rem 0; }
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-art { order: -1; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-cta-btn { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 1.5rem; }
+      .trust-row { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="Grim Busters Home">
+      <div class="logo-icon">🔧</div>
+      <span class="logo-text">Grim<span>Busters</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta nav-cta-btn">Get a Quote</a>
+    <button class="hamburger" aria-label="Open menu" onclick="document.getElementById('mobileMenu').classList.add('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+  <a href="#services" onclick="document.getElementById('mobileMenu').classList.remove('open')">Services</a>
+  <a href="#testimonials" onclick="document.getElementById('mobileMenu').classList.remove('open')">Reviews</a>
+  <a href="#contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+  <a href="#contact" class="btn btn-primary" onclick="document.getElementById('mobileMenu').classList.remove('open')">Get a Quote</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Trusted by 50+ Residential Societies
+      </div>
+      <h1>Your Society.<br><em>Our Responsibility.</em></h1>
+      <p class="hero-sub">
+        Grim Busters handles end-to-end maintenance contracts for residential societies — on an annual basis, so you never have to worry about what breaks next.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">📋 Request a Contract</a>
+        <a href="#services" class="btn btn-outline">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">200+</div>
+          <div class="stat-lbl">Projects Done</div>
+        </div>
+        <div>
+          <div class="stat-val">50+</div>
+          <div class="stat-lbl">Society Partners</div>
+        </div>
+        <div>
+          <div class="stat-val">8 Yr</div>
+          <div class="stat-lbl">In Business</div>
+        </div>
+        <div>
+          <div class="stat-val">98%</div>
+          <div class="stat-lbl">Renewal Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-pill">1-Year AMC</div>
+      <div class="hero-card">
+        <div class="hero-card-head">
+          <div class="hc-icon">🏘️</div>
+          <div>
+            <div class="hc-title">Annual Contract</div>
+            <div class="hc-sub">Society Maintenance Package</div>
+          </div>
+        </div>
+        <ul class="hc-list">
+          <li>Dedicated on-site maintenance crew</li>
+          <li>24×7 emergency breakdown response</li>
+          <li>Monthly inspection &amp; report</li>
+          <li>All civil, electrical &amp; plumbing work</li>
+          <li>Landscaping &amp; common area upkeep</li>
+          <li>Transparent billing &amp; digital logs</li>
+        </ul>
+        <div class="hc-badge">
+          🔔 &nbsp; Contracts open for societies in Pune & PCMC
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-inner">
+    <!-- left: number blocks -->
+    <div class="about-art fade-up">
+      <div class="about-blocks">
+        <div class="ab">
+          <div class="ab-num">8+</div>
+          <div class="ab-desc">Years of society maintenance expertise</div>
+        </div>
+        <div class="ab accent">
+          <div class="ab-num">50+</div>
+          <div class="ab-desc">Active society contracts across Pune</div>
+        </div>
+        <div class="ab accent">
+          <div class="ab-num">98%</div>
+          <div class="ab-desc">Contract renewal rate year-on-year</div>
+        </div>
+        <div class="ab">
+          <div class="ab-num">120+</div>
+          <div class="ab-desc">Trained, verified maintenance staff</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- right: text -->
+    <div class="about-text fade-up">
+      <div class="section-tag">Who We Are</div>
+      <h2>Built Around <span>Your Society's</span> Peace of Mind</h2>
+      <p>
+        Founded in Pune, Grim Busters was born from a simple frustration — society committees spending hours chasing multiple vendors for every broken pipe, faulty lift, or overgrown garden. We decided to fix that.
+      </p>
+      <p>
+        We are a full-spectrum society maintenance contractor. When you sign with us on a 1-year Annual Maintenance Contract (AMC), one number is all you'll ever need. Our crew becomes an extension of your society's operations team — proactive, accountable, and always on call.
+      </p>
+      <a href="#contact" class="btn btn-primary">Partner With Us</a>
+      <div class="trust-row">
+        <div class="trust-item"><span class="trust-icon">✅</span> Licensed & Insured</div>
+        <div class="trust-item"><span class="trust-icon">🔐</span> Police-verified Staff</div>
+        <div class="trust-item"><span class="trust-icon">📊</span> Monthly Reports</div>
+        <div class="trust-item"><span class="trust-icon">📱</span> App-based Tracking</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES  -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">What We Handle</div>
+      <h2>Complete Society Maintenance, Under One Roof</h2>
+      <p>From a dripping tap to a full terrace waterproofing job — your 1-year contract covers it all.</p>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🚿</div>
+        <h3>Plumbing & Water Supply</h3>
+        <p>Pipe repairs, overhead tank cleaning, pump servicing, drainage unclogging, and water pressure management for all common areas and building risers.</p>
+        <span class="tag">Covered in AMC</span>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">⚡</div>
+        <h3>Electrical Maintenance</h3>
+        <p>Common area lighting, DG set servicing, switchgear maintenance, lift electrical checks, and emergency electrical support round the clock.</p>
+        <span class="tag">Covered in AMC</span>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🌿</div>
+        <h3>Landscaping & Gardens</h3>
+        <p>Regular mowing, pruning, seasonal planting, irrigation upkeep, and festive decoration for lobbies, podiums, and green spaces.</p>
+        <span class="tag">Covered in AMC</span>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🏗️</div>
+        <h3>Civil & Structural Work</h3>
+        <p>Wall crack repairs, terrace waterproofing, tile re-fixing, staircase painting, compound wall upkeep, and minor structural patch-ups.</p>
+        <span class="tag">Covered in AMC</span>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🧹</div>
+        <h3>Housekeeping & Sanitation</h3>
+        <p>Daily sweeping, wet mopping, garbage segregation management, lobby sanitization, and festival/event deep-cleaning drives.</p>
+        <span class="tag">Covered in AMC</span>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🛡️</div>
+        <h3>Security & Access Systems</h3>
+        <p>CCTV health checks, intercom servicing, boom barrier maintenance, and coordination with your security agency for visitor management.</p>
+        <span class="tag">Add-On Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">What Societies Say</div>
+      <h2 style="color:var(--white);">Trusted by Committees Across Pune</h2>
+      <p>Real feedback from society chairpersons and committee members we serve.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"We were managing four separate vendors before Grim Busters. Now everything is one call. The team is prompt, polite, and actually shows up — which sounds basic but is rare!"</p>
+        <div class="testi-author">
+          <div class="avatar">SR</div>
+          <div>
+            <div class="author-name">Suresh Ranade</div>
+            <div class="author-role">Chairman – Greenwood Heights CHS, Baner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Our terrace was leaking every monsoon for years. After Grim Busters did a proper waterproofing job, last season was completely dry. The monthly reports are a great touch too."</p>
+        <div class="testi-author">
+          <div class="avatar">PM</div>
+          <div>
+            <div class="author-name">Priya Marathe</div>
+            <div class="author-role">Secretary – Samarth Gardens CHS, Wakad</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★☆</div>
+        <p class="testi-quote">"Very professional team. The app-based complaint system is smooth and everyone can track status. We renewed our AMC without hesitation. Slight delay in electrical work last quarter, otherwise excellent."</p>
+        <div class="testi-author">
+          <div class="avatar">AK</div>
+          <div>
+            <div class="author-name">Amit Kulkarni</div>
+            <div class="author-role">Treasurer – Sunrise Residency, Kothrud</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-inner">
+    <!-- left info -->
+    <div class="contact-left fade-up">
+      <div class="section-tag">Get in Touch</div>
+      <h2>Let's Talk About Your <span>Society's</span> Needs</h2>
+      <p>Share your details and we'll send you a tailored AMC proposal within 48 hours — no obligations, no pushy sales.</p>
+
+      <div class="contact-detail">
+        <div class="cd-icon">📞</div>
+        <div>
+          <div class="cd-label">Phone</div>
+          <div class="cd-val">+91 98765 43210</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">✉️</div>
+        <div>
+          <div class="cd-label">Email</div>
+          <div class="cd-val">contracts@grimbusters.in</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">📍</div>
+        <div>
+          <div class="cd-label">Office</div>
+          <div class="cd-val">Office 12, Pride Icon, Baner Road, Pune – 411045</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">🕐</div>
+        <div>
+          <div class="cd-label">Office Hours</div>
+          <div class="cd-val">Mon–Sat: 9 AM – 7 PM &nbsp;|&nbsp; Emergencies: 24×7</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-up">
+      <div class="form-title">Request an AMC Proposal</div>
+      <!-- In a real WordPress site this would be [contact-form-7 id="xx"] or [wpforms id="xx"] -->
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" name="fname" placeholder="Ramesh" required/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name *</label>
+            <input type="text" id="lname" name="lname" placeholder="Joshi" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="ramesh@email.com" required/>
+          </div>
+          <div class="form-group">
+            <label for="phone">Mobile Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98000 00000" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="society">Society / Complex Name *</label>
+          <input type="text" id="society" name="society" placeholder="e.g. Sunrise Residency, Kothrud" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="units">Total Flats / Units</label>
+            <input type="number" id="units" name="units" placeholder="e.g. 120"/>
+          </div>
+          <div class="form-group">
+            <label for="service">Primary Need</label>
+            <select id="service" name="service">
+              <option value="">— Select —</option>
+              <option>Full AMC (All Services)</option>
+              <option>Plumbing & Electrical</option>
+              <option>Housekeeping</option>
+              <option>Landscaping</option>
+              <option>Civil & Structural</option>
+              <option>Security Systems</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Additional Details</label>
+          <textarea id="message" name="message" placeholder="Any specific issues, current vendor problems, or questions for us…"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Proposal Request →</button>
+        <p class="form-note">🔒 Your information is secure and never shared. We'll respond within 48 hours.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">🔧</div>
+          <span class="logo-text">Grim<span>Busters</span></span>
+        </div>
+        <p>Society maintenance contracts done right. One team. One contract. Zero headaches.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Plumbing &amp; Water</a></li>
+          <li><a href="#services">Electrical</a></li>
+          <li><a href="#services">Landscaping</a></li>
+          <li><a href="#services">Civil &amp; Structural</a></li>
+          <li><a href="#services">Housekeeping</a></li>
+          <li><a href="#services">Security Systems</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Grim Busters Society Maintenance Pvt. Ltd. All rights reserved.</p>
+      <p>Made with 🔧 in Pune, Maharashtra</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit (demo)
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.form-submit');
+    btn.textContent = '✅ Proposal Request Sent!';
+    btn.style.background = '#2a7d4f';
+    setTimeout(() => {
+      btn.textContent = 'Send Proposal Request →';
+      btn.style.background = '';
+      this.reset();
+    }, 4000);
+  });
+</script>
+</body>
+</html>
